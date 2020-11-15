@@ -29,4 +29,10 @@ Complete configuration parameters / values for the Arribada Horizon V4 kit, firm
 |maxFixes |The maximum number of GPS fixes to aquire after the first successful fix. 0=unlimited. NOTE: This field has no effect when processing the test fixhold time. |
 |mode | "SWITCH_TRIGGERED", "SCHEDULED", "HYBRID", "ONE_SHOT" |
 |**rtc** | Real time clock |
+|syncToGPS | boolean |
+|dateTime | string, e.g., "Wed, 21 Feb 2020 16:17:13 GMT (read only)
+|**logging** |    |
+|enable | boolean, enable or disable logging in general |
+|bytesWritten | Number (read-only) |
+|fileSize | Number (read-only) |
 
