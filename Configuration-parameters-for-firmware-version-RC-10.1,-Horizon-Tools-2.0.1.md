@@ -1,3 +1,5 @@
+Configuration parameters for firmware version RC 10.1, Horizon Tools 2.0.1
+
 | **system** | System parameters |
 | version | Set a version number of the configuration file for your own purposes / records  |
 | deviceName | Set a name for your tag |
