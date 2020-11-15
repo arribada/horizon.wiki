@@ -23,3 +23,10 @@ Complete configuration parameters / values for the Arribada Horizon V4 kit, firm
 |logTTFFEnable |Log GPS TimeToFirstFix values in the main system log file (boolean) |
 |logDebugEnable |Log GPS debug events in the main system log file (boolean) |
 |maximumAcquisitionTime |The maximum number of seconds that should be spent trying to aquire a GPS fix. 0=infinite) |
+|scheduledAcquisitionInterval |GPS scheduling period in seconds, i.e the number of seconds between each fix attempt. 0=continuous |
+|scheduledAcquisitionNoFixTimeout |The number of seconds to time out and stop trying to aquire a fix when scheduled. 0=indefinite |
+|testFixHoldTime |The hold period in seconds when running a test GPS fix before shutting down. 0=disabled |
+|maxFixes |The maximum number of GPS fixes to aquire after the first successful fix. 0=unlimited. NOTE: This field has no effect when processing the test fixhold time. |
+|mode | "SWITCH_TRIGGERED", "SCHEDULED", "HYBRID", "ONE_SHOT" |
+|**rtc** | Real time clock |
+
