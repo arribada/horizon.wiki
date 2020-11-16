@@ -81,7 +81,16 @@ Complete configuration parameters / values for the Arribada Horizon V4 kit, firm
 |enable | boolean, enable / disable the use of IoT functionality (wireless radios / extensions) |
 |logEnable | boolean, enable info / debug logging for all IoT functions |
 |minBatteryThreshold | number, don't activate IoT unless min. battery level threshold is met |
-
+|   |   |
+|**cellular***|
+|enable | boolean, enable / disable the cellular module |
+|connectionPriority | number, 0=highest, 10=lowest; for handling radio access contentions (default 0) |
+|connectionMode | "2G, "3G", "AUTO" |
+|logFilter | string, list of logging tag names for sending of out going logging data |
+|statusFilter | string, list of status fields to send in a status update |
+|maxBackoffInterval | number, if no cellular coverage is found, the system will use an exponential back-off timer before performing a cell search again. The exponential back-off timer will be capped to this value (seconds). This timer overrides the "maxInterval" timer. |
+|gpsScheduleIntervalOnMaxBackoff | number, the IoT function can modify the GPS scheduling interval if the cellular max backoff interval has occurred (seconds). This allows a more power efficient mode to be activated by increasing the GPS schedule interval when cellular coverage is lost |
+|minInterval | number, don't try to make a connection if any other radio technology has transmitted within the prior interval (seconds). |
 
 
 
