@@ -82,7 +82,7 @@ Complete configuration parameters / values for the Arribada Horizon V4 kit, firm
 |logEnable | boolean, enable info / debug logging for all IoT functions |
 |minBatteryThreshold | number, don't activate IoT unless min. battery level threshold is met |
 |   |   |
-|**cellular***|
+|**cellular**|
 |enable | boolean, enable / disable the cellular module |
 |connectionPriority | number, 0=highest, 10=lowest; for handling radio access contentions (default 0) |
 |connectionMode | "2G, "3G", "AUTO" |
