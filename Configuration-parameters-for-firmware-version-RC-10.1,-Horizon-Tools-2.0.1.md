@@ -7,18 +7,18 @@ Complete configuration parameters / values for the Arribada Horizon V4 kit, firm
 | deviceName | Set a name for your tag |
 | **gps** | GPS parameters |
 |lastKnownPosition |Last known GPS location recorded with date and time (read-only) |
-|accuracyHorizontal |Number (read-only) |
-|accuracyVertical |Number (read-only) |
-|height |Number (read-only) |
-|iTOW |Number (read-only) |
-|latitude |Number (read-only) |
-|longitude |Number (read-only) |
-|day |Number (read-only) |
-|month |Number (read-only) |
-|year |Number (read-only) |
-|hours |Number (read-only) |
-|minutes |Number (read-only) |
-|seconds |Number (read-only) |
+|accuracyHorizontal |number (read-only) |
+|accuracyVertical |number (read-only) |
+|height |number (read-only) |
+|iTOW |number (read-only) |
+|latitude |number (read-only) |
+|longitude |number (read-only) |
+|day |number (read-only) |
+|month |number (read-only) |
+|year |number (read-only) |
+|hours |number (read-only) |
+|minutes |number (read-only) |
+|seconds |number (read-only) |
 |logPositionEnable |Log GPS positions in the main system log file (boolean) |
 |logTTFFEnable |Log GPS TimeToFirstFix values in the main system log file (boolean) |
 |logDebugEnable |Log GPS debug events in the main system log file (boolean) |
@@ -33,6 +33,16 @@ Complete configuration parameters / values for the Arribada Horizon V4 kit, firm
 |dateTime | string, e.g., "Wed, 21 Feb 2020 16:17:13 GMT (read only)
 |**logging** |    |
 |enable | boolean, enable or disable logging in general |
-|bytesWritten | Number (read-only) |
-|fileSize | Number (read-only) |
-
+|bytesWritten | number (read-only) |
+|fileSize | number (read-only) |
+|fileType | string (read-only) LINEAR or CIRCULAR |
+|groupSensorReadingsEnable | boolean, try to group log entries with a single timestamp entry |
+|syncFramingEnable | boolean (read-only) |
+|dateTimeEnable | boolean, log the date and time |
+|**saltwaterSwitch** |     |
+|logEnable | boolean, enable/disable saltwater switch submerged and surfaced event transitions |
+|hysteresisPeriod | required settling period in seconds for debouncing switch closed events (0=no debouncing) |
+|**bluetooth** |    |
+|deviceAddress | format shall be "xx:xx:xx:xx:xx:xx" and the upper 2 most MSBs must be set to 1 |
+|triggerControl | "REED_SWITCH", "SCHEDULED", "GEOFENCE","ONE_SHOT" |
+|scheduledInterval | number, scheduling period in seconds; 0=continuous |
