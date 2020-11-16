@@ -90,7 +90,29 @@ Complete configuration parameters / values for the Arribada Horizon V4 kit, firm
 |statusFilter | string, list of status fields to send in a status update |
 |maxBackoffInterval | number, if no cellular coverage is found, the system will use an exponential back-off timer before performing a cell search again. The exponential back-off timer will be capped to this value (seconds). This timer overrides the "maxInterval" timer. |
 |gpsScheduleIntervalOnMaxBackoff | number, the IoT function can modify the GPS scheduling interval if the cellular max backoff interval has occurred (seconds). This allows a more power efficient mode to be activated by increasing the GPS schedule interval when cellular coverage is lost |
-|minInterval | number, don't try to make a connection if any other radio technology has transmitted within the prior interval (seconds). |
-
+|minInterval | number, don't try to make a connection if any other radio technology has transmitted within the prior interval (seconds). |maxInterval | number, max. allowed interval in seconds between updates. This overrides "minUpdates" and forces a connection but only once the "maxBackoffInterval" timer has deactivated. |
+|minUpdates | number, min. number of (eg GPS) updates to receive before trying to connect, 1=>at least 1 update, 2=>at least 2 updates, etc. 0=not permitted |
+|checkFirmwareUpdates | boolean, allow device to check for firmware updates via IoT cloud (cellular only) |
+|checkConfigurationUpdates | boolean, allow device to check for configuration updates via IoT cloud (cellular only) |
+|   |   |
+|**aws**|
+|arn | string, the value of AWS $arn i.e same as the HTTPS domain name |
+|port | number, HTTPS port number for AWS |
+|thingName | string, unique thingName assigned to this device in AWS. If not specified use "system.deviceName" |
+|loggingTopicPath | string, e.g "/topics/#/logging" where # represents the thingName and shall be substituted |
+|deviceShadowPath | string, e.g "/topics/#/shadow" where # represents the thingName and shall be substituted |
+|   |   |
+|**satellite** |    |
+|enable | boolean, enable or disable the use of the Argos ARTIC satellite module |
+|connectionPriority | number, 0=>highest, 10=>lowest; for handling radio access contentions if using both cellular and satellite for example and wanting to transmit using a primary / secondary radio |
+|statusFilter | string, list of status fields to pack into each transmit message |
+|minUpdates | number, minimum number of updates (e.g GPS etc) to receive before transmitting. 1=>at least 1 update, 2=>at least 2 updates, etc. 0=not permitted |
+|minInterval | number, don't try to send a message if any other radio technology has transmitted within the prior interval (seconds). |
+|maxInterval | number, max. allowed interval in seconds between updates. This overrides "minUpdates" setting and forces a transmission as soon as the next satellite window arrives. |
+|randomizedTxWindow | number, number of seconds within a window to randomise the transmission. This is useful when multiple fixed transmitters are next to each other and you want to transmit at a different time but during the same satellite pass, for example a setting of 60 seconds would create a 60 second random window to transmit within. |
+|   |   |
+|**artic** |    |
+|deviceIdentifier | your Argos ID provided by CLS or written on your card inside your Horizon Dev kit. N.B the Artic specific configuration for device identifiers is usually 7 hex bytes |
+|bulletin | string, a list of bulletin string entries, one per satellite taken from the prepass orbital correction AOP file. Decode the file to output the JSON you require and copy and paste the bulletin entries here. |
 
 
