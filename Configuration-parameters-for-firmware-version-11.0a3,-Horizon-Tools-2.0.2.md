@@ -33,6 +33,9 @@ N.B Be sure to upgrade and install the latest tools (2.0.2) to access the new sa
 |maxFixes |The maximum number of GPS fixes to aquire after the first successful fix. 0=unlimited. NOTE: This field has no effect when processing the test fixhold time. |
 |mode | "SWITCH_TRIGGERED", "SCHEDULED", "HYBRID", "ONE_SHOT" |
 |     |     |
+|**battery** |   |
+|logEnable | boolean, enable / disable writing battery status to the log |
+|     |     |
 |**rtc** | Real time clock |
 |syncToGPS | boolean |
 |dateTime | string, e.g., "Wed, 21 Feb 2020 16:17:13 GMT (read only)
@@ -106,12 +109,19 @@ N.B Be sure to upgrade and install the latest tools (2.0.2) to access the new sa
 |   |   |
 |**satellite** |    |
 |enable | boolean, enable or disable the use of the Argos ARTIC satellite module |
+|argosProtocol | number, 2=use A2 modulation, 3=use A3 modulation |
+|warmupTime | number in seconds, the warm up time of the TXCO before transmission |
+|retransmissionCount | number, the number of times to retransmit during a satellite pass |
+|retransmissionInterval | number, the number of seconds between retransmission / transmissions during a satellite pass | 
 |connectionPriority | number, 0=>highest, 10=>lowest; for handling radio access contentions if using both cellular and satellite for example and wanting to transmit using a primary / secondary radio |
 |statusFilter | string, list of status fields to pack into each transmit message |
 |minUpdates | number, minimum number of updates (e.g GPS etc) to receive before transmitting. 1=>at least 1 update, 2=>at least 2 updates, etc. 0=not permitted |
-|minInterval | number, don't try to send a message if any other radio technology has transmitted within the prior interval (seconds). |
-|maxInterval | number, max. allowed interval in seconds between updates. This overrides "minUpdates" setting and forces a transmission as soon as the next satellite window arrives. |
+|minInterval | number, the minimum interval is the minimum amount of time that must have elapsed between transmission bursts. So for example if you set this to 4 hours any attempt to transmit faster than this (excluding the fast retransmissions) will be delayed until at least 4 hours has elapsed. |
+|maxInterval | number, maximum interval is the maximum amount of time that can elapse without a transmission where a transmission will be forced irregardless. This is useful for instance if the device is failing to get a GPS fix for some reason so isn't getting new data to trigger a transmission but you would still like to know the device is out there and powered. This overrides "minUpdates" setting and forces a transmission as soon as the next satellite window arrives. |
 |randomizedTxWindow | number, number of seconds within a window to randomise the transmission. This is useful when multiple fixed transmitters are next to each other and you want to transmit at a different time but during the same satellite pass, for example a setting of 60 seconds would create a 60 second random window to transmit within. |
+|minElevation | number, the minimum angle in degrees to transmit during a satellite pass |
+|statusFilter | "LAST_GPS_LOCATION", "BATTERY_VOLTAGE" |
+|testModeEnable | boolean, enable / disable the test mode to send a test transmission | 
 |   |   |
 |**artic** |    |
 |deviceIdentifier | your Argos ID provided by CLS or written on your card inside your Horizon Dev kit. N.B the Artic specific configuration for device identifiers is usually 7 hex bytes |
