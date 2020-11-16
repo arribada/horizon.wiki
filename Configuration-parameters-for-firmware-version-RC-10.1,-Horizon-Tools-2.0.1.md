@@ -2,9 +2,11 @@ Complete configuration parameters / values for the Arribada Horizon V4 kit, firm
 
 | Command | Description |
 | --- | --- |
+|     |     |
 | **system** | System parameters |
 | version | Set a version number of the configuration file for your own purposes / records |
 | deviceName | Set a name for your tag |
+|     |     |
 | **gps** | GPS parameters |
 |lastKnownPosition |Last known GPS location recorded with date and time (read-only) |
 |accuracyHorizontal |number (read-only) |
@@ -28,9 +30,11 @@ Complete configuration parameters / values for the Arribada Horizon V4 kit, firm
 |testFixHoldTime |The hold period in seconds when running a test GPS fix before shutting down. 0=disabled |
 |maxFixes |The maximum number of GPS fixes to aquire after the first successful fix. 0=unlimited. NOTE: This field has no effect when processing the test fixhold time. |
 |mode | "SWITCH_TRIGGERED", "SCHEDULED", "HYBRID", "ONE_SHOT" |
+|     |     |
 |**rtc** | Real time clock |
 |syncToGPS | boolean |
 |dateTime | string, e.g., "Wed, 21 Feb 2020 16:17:13 GMT (read only)
+|     |     |
 |**logging** |    |
 |enable | boolean, enable or disable logging in general |
 |bytesWritten | number (read-only) |
@@ -39,10 +43,45 @@ Complete configuration parameters / values for the Arribada Horizon V4 kit, firm
 |groupSensorReadingsEnable | boolean, try to group log entries with a single timestamp entry |
 |syncFramingEnable | boolean (read-only) |
 |dateTimeEnable | boolean, log the date and time |
+|     |     |
 |**saltwaterSwitch** |     |
 |logEnable | boolean, enable/disable saltwater switch submerged and surfaced event transitions |
 |hysteresisPeriod | required settling period in seconds for debouncing switch closed events (0=no debouncing) |
+|     |     |
 |**bluetooth** |    |
 |deviceAddress | format shall be "xx:xx:xx:xx:xx:xx" and the upper 2 most MSBs must be set to 1 |
 |triggerControl | "REED_SWITCH", "SCHEDULED", "GEOFENCE","ONE_SHOT" |
 |scheduledInterval | number, scheduling period in seconds; 0=continuous |
+|scheduledDuration | number, scheduled duration in seconds; 0=indefinite |
+|advertisingInterval | number, expressed in units of 0.625ms |
+|connectionInterval | number, expressed in units of 1.25ms |
+|connectionInactivityTimeout | number, force the connection to drop after inactivity period in seconds |
+|phyMode | 1_MBPS", "2_MBPS" |
+|advertisingTags | string, "LAST_GPS_TIME", "BATTERY_LEVEL" |
+|logEnable | boolean, enable/disable logging of BLUETOOTH_xxx log messages |
+|   |   |
+| **accelerometer** |    |
+|logEnable | boolean, enable accelerometer logging |
+|highThreshold | number, vector magnitude sum high threshold (when TRIGGERED) |
+|sampleRate | number, sample rate (when PERIODIC) |
+|mode | string, "PERIODIC", "TRIGGERED" |
+|scheduledAcquisitionInterval | number, the repetition period in seconds at which acquisitions are started for PERIODIC mode, 0=>continuously |
+|maximumAcquisitionTime | number, the period in seconds over which acquisitions are made for PERIODIC mode, 0=indefinitely |
+|   |   |
+| **pressure_sensor** |   |
+|logEnable | boolean, enable pressure sensor logging |
+|sampleRate | number, sampling rate for PERIODIC or TRIGGERED modes |
+|highThreshold | number, high threshold (TRIGGERED_BETWEEN or TRIGGERED_ABOVE) |
+|lowThreshold | number, low threshold (TRIGGERED_BELOW, TRIGGERED_BETWEEN) |
+|mode | string, one of PERIODIC or TRIGGERED |
+|scheduledAcquisitionInterval | number, the repetition period in seconds at which acquisitions are started for PERIODIC mode, 0=continuously |
+|maximumAcquisitionTime | number, the period in seconds over which acquisitions are made for PERIODIC mode, 0=indefinitely |
+|   |   |
+|**iot**|   |
+|enable | boolean, enable / disable the use of IoT functionality (wireless radios / extensions) |
+|logEnable | boolean, enable info / debug logging for all IoT functions |
+|minBatteryThreshold | number, don't activate IoT unless min. battery level threshold is met |
+
+
+
+
