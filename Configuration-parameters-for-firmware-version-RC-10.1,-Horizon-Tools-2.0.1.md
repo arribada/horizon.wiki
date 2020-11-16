@@ -113,6 +113,9 @@ Complete configuration parameters / values for the Arribada Horizon V4 kit, firm
 |minInterval | number, don't try to send a message if any other radio technology has transmitted within the prior interval (seconds). |
 |maxInterval | number, max. allowed interval in seconds between updates. This overrides "minUpdates" setting and forces a transmission as soon as the next satellite window arrives. |
 |randomizedTxWindow | number, number of seconds within a window to randomise the transmission. This is useful when multiple fixed transmitters are next to each other and you want to transmit at a different time but during the same satellite pass, for example a setting of 60 seconds would create a 60 second random window to transmit within. |
+|minElevation | number, the minimum angle in degrees to transmit during a satellite pass |
+|statusFilter | "LAST_GPS_LOCATION", "BATTERY_VOLTAGE" |
+|testModeEnable | boolean, enable / disable the test mode to send a test transmission | 
 |   |   |
 |**artic** |    |
 |deviceIdentifier | your Argos ID provided by CLS or written on your card inside your Horizon Dev kit. N.B the Artic specific configuration for device identifiers is usually 7 hex bytes |
